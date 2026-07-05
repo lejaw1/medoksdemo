@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Medoks - Staročeské medovníky a dorty</title>
+<meta name="description" content="Old Bohemian Honey Cake, handmade from a traditional family recipe." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css" />
+<script src="i18n.js"></script>
+<style>
+/* ---- HERO ---- */
+.hero-video-wrap {
+  position: relative; height: 85vh; min-height: 520px;
+  background: url('honeycakepic.png') center/cover no-repeat;
+}
+.hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.hero-text {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 24px;
+}
+.hero-text h1 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4rem); margin: 0;
+  animation: fadeUp 0.9s ease both;
+}
+.hero-text p {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: rgba(255,255,255,0.8); font-size: clamp(1.1rem, 2vw, 1.4rem); margin: 10px 0 0;
+  animation: fadeUp 0.9s ease 0.15s both;
+}
+.more-info-btn {
+  position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); z-index: 3;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: var(--text); padding: 14px 28px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 500; box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  transition: all 0.35s ease; animation: fadeUp 0.7s ease 0.4s both;
+  white-space: nowrap;
+}
+.more-info-btn:hover { background: var(--yellow); transform: translateX(-50%) translateY(-4px); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---- TAGLINE ---- */
+.hero-tagline { padding: 96px 24px 8px; text-align: center; }
+.hero-tagline h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.5rem); max-width: 760px; margin: 0 auto; }
+.hero-tagline .green { color: var(--green); }
+.hero-tagline p { max-width: 680px; margin: 20px auto 0; color: var(--text-2); line-height: 1.75; }
+
+/* ---- MARQUEE ---- */
+.marquee-wrap { border-top: 1px solid var(--bg-3); border-bottom: 1px solid var(--bg-3); background: var(--bg-2); padding: 18px 0; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.marquee-track span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: #8C3A3A; margin: 0 28px; white-space: nowrap; }
+.marquee-track span .dot { color: var(--yellow); font-style: normal; margin-left: 28px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---- CAKE SCROLL-SCRUB SECTION ---- */
+.cake-scroll-section { position: relative; height: 400vh; background: #1a1008; }
+.cake-scroll-sticky {
+  position: sticky; top: 0; height: 100vh; width: 100%;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.cake-scroll-sticky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cake-scroll-sticky .scroll-label {
+  position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+  color: rgba(255,255,255,0.75); white-space: nowrap; z-index: 2;
+}
+.cake-scroll-sticky h2 {
+  position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 5vw, 3.2rem);
+  color: #fff; text-align: center; width: 90%; max-width: 700px; z-index: 2;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+}
+.cake-scroll-cta {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+  opacity: 0; transition: opacity 0.4s ease; z-index: 5;
+}
+.cake-scroll-cta.visible { opacity: 1; }
+.cake-scroll-loader {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.65); font-size: 0.75rem; letter-spacing: 0.1em; z-index: 4;
+  background: #1a1008; transition: opacity 0.4s ease;
+}
+.cake-scroll-loader.hidden { opacity: 0; pointer-events: none; }
+
+/* ---- ABOUT US ---- */
+.about-section { padding: 96px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+@media (min-width: 840px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.rounded-photo { border-radius: 32px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+.rounded-photo img { width: 100%; height: 420px; object-fit: cover; transition: transform 0.5s ease; }
+.rounded-photo:hover img { transform: scale(1.04); }
+
+/* ---- PROMISES ---- */
+.promises-section { background: var(--bg-2); padding: 96px 0; }
+.promises-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+@media (min-width: 640px) { .promises-grid { grid-template-columns: repeat(4, 1fr); } }
+.promise-item { text-align: center; }
+.promise-item img { height: 60px; margin: 0 auto 14px; }
+.promise-item h3 { font-size: 0.85rem; font-weight: 400; margin: 0; }
+
+/* ---- PRODUCTS PREVIEW ---- */
+.products-preview { padding: 96px 0; }
+.products-grid-preview { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 560px) { .products-grid-preview { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .products-grid-preview { grid-template-columns: 1fr 1fr 1fr; } }
+.prod-card-preview {
+  position: relative; background: var(--bg-2);
+  border-radius: 40px; border-top-left-radius: 100px; border-bottom-right-radius: 100px;
+  overflow: hidden; height: 320px; cursor: pointer; display: block;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.prod-card-preview:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.12); }
+.prod-card-preview .img-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 28px; }
+.prod-card-preview img { max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.5s ease; }
+.prod-card-preview:hover img { transform: scale(1.06); }
+.prod-card-preview .label { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 28px; background: linear-gradient(to top, rgba(0,0,0,0.55), transparent); }
+.prod-card-preview .label h3 { font-family: 'Cormorant Garamond', serif; color: #fff; font-size: 1.4rem; margin: 0; text-shadow: 0 2px 6px #000; }
+.view-all-wrap { margin-top: 40px; text-align: center; }
+
+/* ---- CONTACT ---- */
+.contact-section { padding: 96px 0; background: var(--bg-2); }
+
+/* ---- ORDER WIZARD: one question at a time ---- */
+.order-wizard {
+  background: var(--bg); border: 1px solid var(--bg-3); border-radius: 24px;
+  padding: 36px 28px; display: flex; flex-direction: column; min-height: 380px;
+}
+@media (min-width: 480px) { .order-wizard { padding: 44px 40px; } }
+
+.wizard-progress { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 8px; }
+.wizard-step-label { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); font-weight: 600; }
+.wizard-dots { display: flex; gap: 7px; }
+.wizard-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--bg-3); transition: background 0.3s ease, transform 0.3s ease; }
+.wizard-dots span.active { background: var(--yellow); transform: scale(1.35); }
+.wizard-dots span.done { background: var(--yellow-hover); }
+
+.wizard-panels { position: relative; flex: 1; display: flex; align-items: center; padding: 28px 0; }
+.wizard-panel { display: none; width: 100%; animation: wizardIn 0.4s ease both; }
+.wizard-panel.active { display: block; }
+@keyframes wizardIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+
+.wizard-question {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.3rem, 4vw, 1.6rem);
+  text-align: center; margin: 0 0 28px;
+}
+.wizard-options { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.wizard-option {
+  padding: 13px 22px; border-radius: 999px; border: 1.5px solid var(--bg-3); background: var(--bg-2);
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 500; color: var(--text);
+  cursor: pointer; transition: all 0.2s ease; min-height: 46px; white-space: normal; text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.wizard-option:hover { border-color: var(--yellow); background: #fff; }
+.wizard-option:active { transform: scale(0.97); }
+.wizard-option.selected { background: var(--yellow); border-color: var(--yellow); }
+
+.wizard-fields { display: flex; flex-direction: column; gap: 14px; }
+.wizard-fields input, .wizard-panel textarea {
+  width: 100%; border: 1px solid var(--bg-3); border-radius: 12px; background: var(--bg-2);
+  padding: 14px 16px; font-family: 'Outfit', sans-serif; font-size: 0.95rem; color: var(--text);
+  outline: none; transition: border-color 0.3s; min-height: 48px;
+}
+.wizard-panel textarea { resize: vertical; min-height: 96px; }
+.wizard-fields input:focus, .wizard-panel textarea:focus { border-color: var(--yellow); }
+
+.wizard-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.wizard-back {
+  background: none; border: none; color: var(--text-2); font-family: 'Outfit', sans-serif; font-size: 0.85rem;
+  cursor: pointer; padding: 13px 10px; visibility: hidden; min-height: 46px;
+  -webkit-tap-highlight-color: transparent;
+}
+.wizard-back.visible { visibility: visible; }
+.wizard-back:active { opacity: 0.6; }
+.wizard-nav .btn { min-height: 48px; min-width: 140px; justify-content: center; margin-left: auto; }
+.wizard-nav .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+.wizard-nav .btn:active:not(:disabled) { transform: translateY(-1px) scale(0.98); }
+
+.wizard-success { text-align: center; padding: 12px 0; }
+.wizard-success .tick {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--yellow); color: var(--text);
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 18px;
+}
+.wizard-success h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.4rem; margin: 0 0 8px; }
+.wizard-success p { color: var(--text-2); font-size: 0.9rem; margin: 0; }
+
+/* ---- CONSENT CHECKBOX ---- */
+.consent-row { display: flex; align-items: flex-start; gap: 11px; margin-top: 18px; }
+.consent-check {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; margin: 1px 0 0;
+  width: 22px; height: 22px; border: 1.5px solid var(--bg-3); border-radius: 6px;
+  background: var(--bg-2); cursor: pointer; position: relative; transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.consent-check:checked { background: var(--yellow); border-color: var(--yellow); }
+.consent-check:checked::after {
+  content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700; color: var(--text);
+}
+.consent-text { font-size: 0.8rem; color: var(--text-2); line-height: 1.55; }
+.consent-text .consent-label-main { color: var(--text); font-weight: 500; }
+.consent-link {
+  background: none; border: none; padding: 0; margin-left: 4px; cursor: pointer;
+  color: var(--text); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 2px; -webkit-tap-highlight-color: transparent;
+}
+.consent-link:hover { color: var(--yellow-hover); }
+
+/* ---- DELIVERY NOTE ---- */
+.delivery-note {
+  margin-top: 28px; padding: 20px 22px; border-radius: 18px;
+  background: var(--bg); border: 1px solid var(--bg-3); max-width: 400px;
+}
+.delivery-note .eyebrow { margin-bottom: 8px; }
+.delivery-note p { margin: 0; font-size: 0.85rem; line-height: 1.7; color: var(--text-2); }
+.delivery-note a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- GDPR POPUP (site-themed) ---- */
+.gdpr-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+  z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.gdpr-backdrop.open { opacity: 1; pointer-events: all; }
+.gdpr-box {
+  background: var(--bg); border-radius: 24px; width: 100%; max-width: 520px; max-height: 88vh;
+  overflow-y: auto; position: relative; padding: 40px 34px 34px;
+  transform: translateY(20px) scale(0.97); transition: transform 0.3s cubic-bezier(0.34,1.2,0.64,1);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+}
+.gdpr-backdrop.open .gdpr-box { transform: translateY(0) scale(1); }
+.gdpr-close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--bg-2); border: none; cursor: pointer; font-size: 1.1rem; color: var(--text);
+  display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gdpr-close:hover { background: var(--bg-3); }
+.gdpr-close:active { background: var(--bg-3); transform: scale(0.94); }
+.gdpr-box h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.7rem; margin: 0 0 18px; }
+.gdpr-box .gdpr-body { color: var(--text-2); font-size: 0.9rem; line-height: 1.75; }
+.gdpr-box .gdpr-body a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- LAMP NAVBAR -->
+<div class="lamp-nav-wrap">
+  <nav class="lamp-nav">
+    <div class="lamp-pill"></div>
+    <div class="lamp-glow"></div>
+    <a href="index.html" data-nav class="active" data-i18n="nav_home">Home</a>
+    <a href="about-cake.html" data-nav data-i18n="nav_about">About</a>
+    <a href="products.html" data-nav data-i18n="nav_products">Products</a>
+    <a href="index.html#contact" data-nav data-i18n="nav_contact">Contact</a>
+    <a href="index.html#contact" class="order-btn-nav" data-i18n="nav_order">Order</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section style="padding:0;">
+  <div class="hero-video-wrap">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1 data-i18n="hero_title">Old Bohemian Honey Cake</h1>
+      <p data-i18n="hero_subtitle">Traditional hand-made</p>
+    </div>
+    <a href="about-cake.html" class="more-info-btn" data-i18n="more_info">→ More information</a>
+  </div>
+
+  <div class="hero-tagline reveal container">
+    <h2 data-i18n-html="tagline_title_html">A honey cake that tastes honest, because <span class="green">nature</span> knows best</h2>
+    <p data-i18n="tagline_p">Handmade according to a traditional family recipe, where ingredients are carefully selected and used in absolutely precise proportions. Only in this way can the fragility of golden honey slices blend perfectly with two types of heavenly soft creams.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- CAKE SCROLL-SCRUB ANIMATION -->
+<div class="cake-scroll-section" id="cakeScrollSection">
+  <div class="cake-scroll-sticky">
+    <canvas id="cakeCanvas"></canvas>
+    <div class="cake-scroll-loader" id="cakeLoader" data-i18n="loading">Loading…</div>
+    <p class="scroll-label" data-i18n="scroll_eyebrow">About the honey cake</p>
+    <h2 data-i18n="scroll_title">Five golden layers, two heavenly creams</h2>
+    <div class="cake-scroll-cta" id="cakeScrollCta">
+      <a href="about-cake.html" class="btn" data-i18n="scroll_cta">Discover the recipe →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT US -->
+<section id="about-us" class="about-section">
+  <div class="container grid-2">
+    <div class="rounded-photo reveal">
+      <img src="https://images.pexels.com/photos/5947593/pexels-photo-5947593.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Baker's hands" />
+    </div>
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="about_eyebrow">About Us</p>
+      <h2 class="section-title" data-i18n="about_title">A family recipe, kept exactly as it was</h2>
+      <p style="color:var(--text-2);line-height:1.75;max-width:480px;" data-i18n="about_p1">Medoks was built around a single conviction: that an honest honey cake needs nothing but precision, patience, and good ingredients. Every slice still follows the proportions set down by the family that started it all: golden honey layers folded by hand with two kinds of heavenly soft cream.</p>
+      <p style="color:var(--text-2);line-height:1.75;max-width:480px;margin-top:14px;" data-i18n="about_p2">No shortcuts, no factory lines. Just a small bakery in Prague doing one thing carefully.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="promises-section">
+  <div class="container">
+    <div class="reveal" style="max-width:640px;">
+      <p class="eyebrow" data-i18n="promises_eyebrow">No compromises</p>
+      <h2 class="section-title" data-i18n="promises_title">Without compromises and artificial additives</h2>
+      <p style="color:var(--text-2);line-height:1.75;" data-i18n="promises_p">The origin of the ingredients is strictly monitored: flour, eggs and walnuts must be of the highest quality. The honey is subjected to rigorous selection, free of dyes, stabilizers, or "E" additives.</p>
+    </div>
+    <div class="promises-grid">
+      <div class="promise-item reveal"><img src="https://www.medoks.cz/templates/yootheme/cache/69/bio-suroviny-69865a00.png" alt=""/><h3 data-i18n="promise_organic">Organic ingredients</h3></div>
+      <div class="promise-item reveal"><img src="https://www.medoks.cz/templates/yootheme/cache/a5/rucni-vyroba-a580522f.png" alt=""/><h3 data-i18n="promise_handmade">Handmade</h3></div>
+      <div class="promise-item reveal"><img src="https://www.medoks.cz/templates/yootheme/cache/c7/bez-barviv-c7256e0c.png" alt=""/><h3 data-i18n="promise_no_dyes">Without dyes or stabilizers</h3></div>
+      <div class="promise-item reveal"><img src="https://www.medoks.cz/templates/yootheme/cache/cf/suroviny-cf9c9ca9.png" alt=""/><h3 data-i18n="promise_quality">Highest quality raw materials</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS PREVIEW -->
+<section class="products-preview" id="products">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <p class="eyebrow" data-i18n="products_preview_eyebrow">Our range</p>
+      <h2 class="section-title" data-i18n="products_preview_title">Ten honey cakes, one tradition</h2>
+    </div>
+    <div class="products-grid-preview" id="productsGridPreview"></div>
+    <div class="view-all-wrap reveal">
+      <a href="products.html" class="btn" data-i18n="view_all">View all products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container grid-2">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+      <h2 class="section-title" data-i18n="contact_title">Order a cake, or just say hello</h2>
+      <p style="color:var(--text-2);line-height:1.75;max-width:360px;" data-i18n="contact_p">Reserved cakes are baked fresh and ready for pickup or dispatch within the week.</p>
+      <div class="delivery-note">
+        <p class="eyebrow" data-i18n="delivery_eyebrow">Delivery</p>
+        <p data-i18n-html="delivery_info_html">We deliver within 100 km of Prague, Hradec Králové and Všemina. For longer distances, please contact us by phone at <a href="tel:+420739228431">+420 739 228 431</a> or by e-mail at <a href="mailto:medoks@medoks.cz">medoks@medoks.cz</a>.</p>
+      </div>
+    </div>
+    <div class="order-wizard reveal" id="orderWizard">
+      <div class="wizard-progress">
+        <span class="wizard-step-label" id="wizardStepLabel">Step 1 of 3</span>
+        <div class="wizard-dots" id="wizardDots"></div>
+      </div>
+
+      <div class="wizard-panels" id="wizardPanels">
+        <div class="wizard-panel active" data-step="0">
+          <h3 class="wizard-question" data-i18n="wizard_q1">Which cake would you like?</h3>
+          <div class="wizard-options" id="cakeOptions"></div>
+        </div>
+        <div class="wizard-panel" data-step="1">
+          <h3 class="wizard-question" data-i18n="wizard_q2">How can we reach you?</h3>
+          <div class="wizard-fields">
+            <input type="text" id="orderName" placeholder="Your name" data-i18n-placeholder="wizard_name_ph" autocomplete="name" />
+            <input type="email" id="orderEmail" placeholder="Your email" data-i18n-placeholder="wizard_email_ph" autocomplete="email" />
+          </div>
+        </div>
+        <div class="wizard-panel" data-step="2">
+          <h3 class="wizard-question" data-i18n="wizard_q3">Anything else we should know?</h3>
+          <textarea id="orderMessage" rows="3" placeholder="Optional: size, delivery date, allergies…" data-i18n-placeholder="wizard_message_ph"></textarea>
+          <label class="consent-row">
+            <input type="checkbox" class="consent-check" id="orderConsent" />
+            <span class="consent-text">
+              <span class="consent-label-main" data-i18n="consent_label">I agree to the processing of personal data.</span>
+              <button type="button" class="consent-link" id="consentLink" data-i18n="consent_link">Read the details</button>
+            </span>
+          </label>
+        </div>
+        <div class="wizard-panel" data-step="3">
+          <div class="wizard-success">
+            <div class="tick">✓</div>
+            <h3 data-i18n="wizard_success_title">Thanks, we've got it!</h3>
+            <p data-i18n="wizard_success_p">Your email client should be opening now. We'll get back to you shortly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav" id="wizardNav">
+        <button type="button" class="wizard-back" id="wizardBack" data-i18n="wizard_back">← Back</button>
+        <button type="button" class="btn" id="wizardNext" disabled>Continue →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <h2 class="footer-heading">Old Bohemian<br/>Honey Cake</h2>
+      <div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/19/icon-chemie-195ccef9.png" alt=""/><p data-i18n="badge_local">Local suppliers / No chemistry</p></div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/f3/icon-stabilizatory-f312abd9.png" alt=""/><p data-i18n="badge_stabilizers">No added stabilizers</p></div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/21/icon-barviva-21a9605a.png" alt=""/><p data-i18n="badge_dyes">Does not contain dyes</p></div>
+        <ul class="footer-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="about-cake.html" data-i18n="footer_link_about">About the honey cake</a></li>
+          <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+          <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <form id="newsletterForm" style="margin-top:28px;display:flex;gap:8px;">
+          <input type="email" required placeholder="Your email" data-i18n-placeholder="newsletter_placeholder" style="flex:1;max-width:220px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:10px 16px;color:#fff;font-family:Outfit,sans-serif;outline:none;" />
+          <button type="submit" class="btn" style="padding:10px 18px;font-size:0.8rem;" data-i18n="newsletter_button">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">Staročeský medovník © <span id="year"></span> Medoks s.r.o. | <span data-i18n="footer_rights">All rights reserved</span>.</div>
+  </div>
+</footer>
+
+<!-- GDPR / PERSONAL DATA POPUP -->
+<div class="gdpr-backdrop" id="gdprBackdrop" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
+  <div class="gdpr-box">
+    <button class="gdpr-close" id="gdprClose" aria-label="Close">✕</button>
+    <h3 id="gdprTitle" data-i18n="gdpr_title">Processing of personal data</h3>
+    <div class="gdpr-body" data-i18n-html="gdpr_body_html">Medoks s.r.o. processes the personal data you provide (your name, e-mail address and the content of your message) for the sole purpose of handling your enquiry or order. Your data is never sold or shared with third parties and is kept only for as long as needed to deal with your request.<br><br>You may withdraw your consent at any time and request access to, correction of, or deletion of your data by writing to <a href="mailto:medoks@medoks.cz">medoks@medoks.cz</a>.</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+const PRODUCTS_PREVIEW_IDS = [
+  "medoksies-goldies", "honey-cake-cherry", "old-bohemian-honey-cake",
+  "honey-cake-raspberry", "old-bohemian-ducat", "honey-cake-heart-of-honey"
+];
+const PREVIEW_IMAGES = {
+  "medoksies-goldies": "https://www.medoks.cz/templates/yootheme/cache/41/nahled-new-414b4c55.png",
+  "honey-cake-cherry": "https://www.medoks.cz/templates/yootheme/cache/05/visne-0537959a.png",
+  "old-bohemian-honey-cake": "https://www.medoks.cz/templates/yootheme/cache/d5/01_starocesky_med_new-d588fc0a.png",
+  "honey-cake-raspberry": "https://www.medoks.cz/templates/yootheme/cache/d7/medovnik_malina_uprava-d7153903.webp",
+  "old-bohemian-ducat": "https://www.medoks.cz/templates/yootheme/cache/8d/dukat-hlavni-8d65ab50.png",
+  "honey-cake-heart-of-honey": "https://www.medoks.cz/templates/yootheme/cache/b5/srdce-hlavni-b5eeb431.png"
+};
+const MARQUEE_IDS = [
+  "old-bohemian-honey-cake", "medoksies-goldies", "honey-cake-cherry", "honey-cake-raspberry",
+  "honey-cake-blueberry", "cake-napoleon", "honey-cake-christmas", "old-bohemian-ducat"
+];
+
+function renderProductsPreview() {
+  const grid = document.getElementById('productsGridPreview');
+  const wasRendered = grid.children.length > 0;
+  grid.innerHTML = PRODUCTS_PREVIEW_IDS.map((id) => `
+    <a href="products.html" class="prod-card-preview reveal">
+      <div class="img-wrap"><img src="${PREVIEW_IMAGES[id]}" alt="${productName(id)}" loading="lazy"/></div>
+      <div class="label"><h3>${productName(id)}</h3></div>
+    </a>`).join('');
+  if (wasRendered) grid.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  else setTimeout(initReveal, 50);
+}
+
+function renderMarquee() {
+  const row = [...MARQUEE_IDS, ...MARQUEE_IDS].map((id) => `<span>${productName(id)}<span class="dot">✦</span></span>`).join('');
+  document.getElementById('marqueeTrack').innerHTML = row;
+}
+
+renderProductsPreview();
+renderMarquee();
+document.addEventListener('langchange', () => { renderProductsPreview(); renderMarquee(); });
+
+// ---- CAKE SCROLL-SCRUB: frame-sequence animation on canvas ----
+(function () {
+  const section = document.getElementById('cakeScrollSection');
+  const canvas = document.getElementById('cakeCanvas');
+  const loader = document.getElementById('cakeLoader');
+  const cta = document.getElementById('cakeScrollCta');
+  if (!section || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const FRAME_COUNT = 121;
+  const frames = new Array(FRAME_COUNT);
+  let loadedCount = 0;
+  let currentFrame = -1;
+  let started = false;
+
+  const frameUrl = (i) => `videos/frames/frame-${String(i).padStart(3, '0')}.jpg`;
+
+  function nearestLoaded(idx) {
+    for (let d = 0; d <= FRAME_COUNT; d++) {
+      const lo = idx - d, hi = idx + d;
+      if (lo >= 0 && frames[lo] && frames[lo].complete && frames[lo].naturalWidth) return lo;
+      if (hi < FRAME_COUNT && frames[hi] && frames[hi].complete && frames[hi].naturalWidth) return hi;
+    }
+    return -1;
+  }
+
+  function draw(idx) {
+    const target = (frames[idx] && frames[idx].complete && frames[idx].naturalWidth) ? idx : nearestLoaded(idx);
+    if (target === -1 || target === currentFrame) return;
+    currentFrame = target;
+    const img = frames[target];
+    const cw = window.innerWidth, ch = window.innerHeight;
+    const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const last = currentFrame;
+    currentFrame = -1;
+    if (last >= 0) draw(last);
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  function update() {
+    ticking = false;
+    const rect = section.getBoundingClientRect();
+    const scrollable = rect.height - window.innerHeight;
+    const progress = scrollable > 0 ? Math.max(0, Math.min(1, -rect.top / scrollable)) : 0;
+    draw(Math.min(FRAME_COUNT - 1, Math.floor(progress * FRAME_COUNT)));
+    cta.classList.toggle('visible', progress > 0.92);
+  }
+
+  function loadFrames() {
+    if (started) return;
+    started = true;
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = img.onerror = () => {
+        loadedCount++;
+        loader.textContent = `Loading ${Math.round((loadedCount / FRAME_COUNT) * 100)}%`;
+        if (loadedCount === FRAME_COUNT) loader.classList.add('hidden');
+        if (i === 0) update();
+      };
+      img.src = frameUrl(i);
+      frames[i] = img;
+    }
+  }
+
+  resizeCanvas();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', resizeCanvas);
+
+  const startObs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { loadFrames(); startObs.disconnect(); }
+  }, { rootMargin: '600px 0px' });
+  startObs.observe(section);
+})();
+
+// ---- ORDER WIZARD: one question at a time ----
+(function () {
+  const wizard = document.getElementById('orderWizard');
+  if (!wizard) return;
+
+  const panels = Array.from(wizard.querySelectorAll('.wizard-panel'));
+  const QUESTION_STEPS = panels.length - 1; // last panel is the success screen
+  const dotsWrap = document.getElementById('wizardDots');
+  const stepLabel = document.getElementById('wizardStepLabel');
+  const backBtn = document.getElementById('wizardBack');
+  const nextBtn = document.getElementById('wizardNext');
+  const nav = document.getElementById('wizardNav');
+  const orderName = document.getElementById('orderName');
+  const orderEmail = document.getElementById('orderEmail');
+  const orderMessage = document.getElementById('orderMessage');
+  const orderConsent = document.getElementById('orderConsent');
+  const cakeOptionsWrap = document.getElementById('cakeOptions');
+
+  const CAKE_CHOICE_IDS = ["old-bohemian-honey-cake", "honey-cake-cherry", "honey-cake-raspberry", "medoksies-goldies", null];
+
+  function renderCakeOptions() {
+    const prevSelected = cakeOptionsWrap.querySelector('.wizard-option.selected');
+    const prevSelectedId = prevSelected ? prevSelected.dataset.id : undefined;
+    cakeOptionsWrap.innerHTML = CAKE_CHOICE_IDS.map((id) =>
+      `<button type="button" class="wizard-option" data-id="${id || ''}">${id ? productName(id) : t('not_sure_yet')}</button>`
+    ).join('');
+    cakeOptionsWrap.querySelectorAll('.wizard-option').forEach((btn) => {
+      if (btn.dataset.id === prevSelectedId && prevSelectedId !== undefined) btn.classList.add('selected');
+      btn.addEventListener('click', () => {
+        cakeOptionsWrap.querySelectorAll('.wizard-option').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedCakeId = btn.dataset.id || 'not-sure';
+        selectedCakeLabel = btn.textContent;
+        validate();
+        setTimeout(goNext, 220);
+      });
+    });
+  }
+
+  dotsWrap.innerHTML = Array.from({ length: QUESTION_STEPS }, () => '<span></span>').join('');
+  const dots = Array.from(dotsWrap.children);
+
+  let step = 0;
+  let selectedCakeId = '';
+  let selectedCakeLabel = '';
+
+  function render() {
+    panels.forEach((p, i) => p.classList.toggle('active', i === step));
+    const onSuccess = step >= QUESTION_STEPS;
+    dotsWrap.style.display = onSuccess ? 'none' : 'flex';
+    stepLabel.style.display = onSuccess ? 'none' : 'block';
+    nav.style.display = onSuccess ? 'none' : 'flex';
+    stepLabel.textContent = t('wizard_step_of')(step + 1, QUESTION_STEPS);
+    dots.forEach((d, i) => { d.classList.toggle('active', i === step); d.classList.toggle('done', i < step); });
+    backBtn.classList.toggle('visible', step > 0);
+    nextBtn.textContent = step === QUESTION_STEPS - 1 ? t('wizard_send') : t('wizard_continue');
+    validate();
+  }
+
+  function validate() {
+    let ok = true;
+    if (step === 0) ok = !!selectedCakeId;
+    if (step === 1) ok = !!(orderName.value.trim() && orderEmail.value.trim() && orderEmail.validity.valid);
+    if (step === 2) ok = orderConsent.checked;
+    nextBtn.disabled = !ok;
+  }
+
+  renderCakeOptions();
+  document.addEventListener('langchange', () => { renderCakeOptions(); render(); });
+
+  [orderName, orderEmail].forEach((el) => el.addEventListener('input', validate));
+  orderConsent.addEventListener('change', validate);
+  orderEmail.addEventListener('keydown', (e) => { if (e.key === 'Enter') goNext(); });
+  orderName.addEventListener('keydown', (e) => { if (e.key === 'Enter') orderEmail.focus(); });
+
+  function goNext() {
+    if (nextBtn.disabled) return;
+    if (step < QUESTION_STEPS - 1) { step++; render(); }
+    else submit();
+  }
+  function goBack() { if (step > 0) { step--; render(); } }
+
+  function submit() {
+    if (!orderConsent.checked) { showToast(t('consent_required')); return; }
+    const name = orderName.value.trim();
+    const email = orderEmail.value.trim();
+    const message = orderMessage.value.trim();
+    const subject = `Order enquiry: ${selectedCakeLabel || 'Honey cake'}`;
+    const body =
+      `Cake: ${selectedCakeLabel}\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n\n` +
+      `${message || '(no additional message)'}\n\n` +
+      `— Consent to the processing of personal data was given via the website form.`;
+    window.location.href = `mailto:medoks@medoks.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    step = QUESTION_STEPS;
+    render();
+  }
+
+  nextBtn.addEventListener('click', goNext);
+  backBtn.addEventListener('click', goBack);
+
+  // GDPR popup
+  const gdprBackdrop = document.getElementById('gdprBackdrop');
+  const consentLink = document.getElementById('consentLink');
+  function openGdpr() { gdprBackdrop.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeGdpr() { gdprBackdrop.classList.remove('open'); document.body.style.overflow = ''; }
+  consentLink.addEventListener('click', openGdpr);
+  document.getElementById('gdprClose').addEventListener('click', closeGdpr);
+  gdprBackdrop.addEventListener('click', (e) => { if (e.target === gdprBackdrop) closeGdpr(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGdpr(); });
+
+  render();
+})();
+
+setTimeout(initReveal, 200);
+</script>
+</body>
+</html>

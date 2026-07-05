@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Medoks - About the Honey Cake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css" />
+<script src="i18n.js"></script>
+<style>
+.page-hero {
+  padding: 140px 24px 64px;
+  text-align: center;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--bg-3);
+}
+.page-hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 12px; }
+.page-hero p { color: var(--text-2); max-width: 680px; margin: 0 auto; line-height: 1.8; font-size: 1rem; }
+
+/* ---- STORY SECTION ---- */
+.story-section { padding: 96px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+@media (min-width: 840px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.rounded-photo { border-radius: 32px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+.rounded-photo img { width: 100%; height: 440px; object-fit: cover; transition: transform 0.5s; }
+.rounded-photo:hover img { transform: scale(1.04); }
+
+/* ---- TIPS ---- */
+.tips-section { background: var(--bg-2); padding: 80px 0; }
+.tips-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) { .tips-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.tip-card { background: var(--bg); border: 1px solid var(--bg-3); border-radius: 20px; padding: 28px; }
+.tip-card .tip-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--yellow); font-weight: 600; margin: 0 0 8px; }
+.tip-card h3 { font-size: 0.95rem; font-weight: 500; margin: 0 0 8px; }
+.tip-card p { font-size: 0.85rem; color: var(--text-2); line-height: 1.65; margin: 0; }
+
+/* ---- RECIPE SECTION ---- */
+.recipe-section { padding: 96px 0; }
+.recipe-grid { margin-top: 56px; display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 840px) { .recipe-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+.recipe-col h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin: 0 0 20px; border-bottom: 1px solid var(--bg-3); padding-bottom: 14px; }
+.recipe-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.recipe-col li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-2); line-height: 1.5; }
+.recipe-col li::before { content: '✦'; color: var(--yellow); flex-shrink: 0; margin-top: 1px; font-size: 0.7rem; }
+
+.procedure-section { background: var(--bg-2); padding: 80px 0; }
+.procedure-steps { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+.procedure-step { display: flex; gap: 20px; align-items: flex-start; }
+.step-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--yellow); min-width: 36px; line-height: 1; }
+.step-text h4 { font-size: 0.9rem; font-weight: 500; margin: 0 0 6px; }
+.step-text p { font-size: 0.85rem; color: var(--text-2); line-height: 1.7; margin: 0; }
+
+/* ---- CAKE VIDEO ---- */
+.cake-video-section { padding: 100px 24px; text-align: center; }
+.cake-video-frame {
+  margin: 40px auto 0; max-width: 780px; aspect-ratio: 16 / 9;
+  border-radius: 28px; overflow: hidden; background: #1a1008;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.16);
+}
+.cake-video-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+
+<!-- LAMP NAVBAR -->
+<div class="lamp-nav-wrap">
+  <nav class="lamp-nav">
+    <div class="lamp-pill"></div>
+    <div class="lamp-glow"></div>
+    <a href="index.html" data-nav data-i18n="nav_home">Home</a>
+    <a href="about-cake.html" data-nav class="active" data-i18n="nav_about">About</a>
+    <a href="products.html" data-nav data-i18n="nav_products">Products</a>
+    <a href="index.html#contact" data-nav data-i18n="nav_contact">Contact</a>
+    <a href="index.html#contact" class="order-btn-nav" data-i18n="nav_order">Order</a>
+  </nav>
+</div>
+
+<div class="page-hero">
+  <p class="eyebrow" style="margin-bottom:12px;" data-i18n="pc_eyebrow">The craft</p>
+  <h1 data-i18n="pc_title">About the honey cake</h1>
+  <p data-i18n="pc_p">Old Bohemian Honey Cake is handmade from a traditional family recipe, with ingredients carefully handpicked and used in an exact and precise ratio, allowing a perfect fusion of crisp aureate honey layers with two kinds of heavenly cream fillings.</p>
+</div>
+
+<!-- CAKE VIDEO -->
+<section class="cake-video-section reveal">
+  <div class="container" style="max-width:780px;">
+    <p class="eyebrow" data-i18n="pc_eyebrow">The craft</p>
+    <h2 class="section-title" data-i18n="craft_title">Five golden layers, stacked by hand</h2>
+    <div class="cake-video-frame">
+      <img src="honeycakeslices.png" alt="Honey cake layers, exploded view" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="container grid-2">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="story_eyebrow">The origin</p>
+      <h2 class="section-title" data-i18n="story_title">A recipe with no room for shortcuts</h2>
+      <p style="color:var(--text-2);line-height:1.8;max-width:500px;" data-i18n="story_p1">In the production of Old Bohemian Honey Cake, close attention is paid to the origin of ingredients: flour, eggs and walnuts have to be of the highest quality. Honey, carefully selected, must contain no colouring agents, stabilizers or "E numbers", which is also true of the cake as a whole.</p>
+      <p style="color:var(--text-2);line-height:1.8;max-width:500px;margin-top:16px;" data-i18n-html="story_p2_html">Old Bohemian Honey Cake's exceptionality has been repeatedly recognized by its winning the <strong>Pearl of the Zlín Region Award</strong>.</p>
+    </div>
+    <div class="rounded-photo reveal">
+      <img src="https://images.pexels.com/photos/5947593/pexels-photo-5947593.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Baker at work" />
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="tips_eyebrow">Storage & serving</p>
+      <h2 class="section-title" data-i18n="tips_title">How to store and serve</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <div class="tip-num">01</div>
+        <h3 data-i18n="tip1_title">Refrigerate</h3>
+        <p data-i18n="tip1_p">Store at 0°C to 6°C for up to 21 days. Seal in plastic film to prevent drying.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-num">02</div>
+        <h3 data-i18n="tip2_title">Freeze if needed</h3>
+        <p data-i18n="tip2_p">The cake retains its quality for up to three months when kept frozen at −18°C to −25°C.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-num">03</div>
+        <h3 data-i18n="tip3_title">Rest before serving</h3>
+        <p data-i18n="tip3_p">Remove from the fridge, slice, and allow to warm for ~20 minutes. The honey and cream become creamier and the fragrance fully develops.</p>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:28px;color:var(--text-2);font-size:0.85rem;" data-i18n="tips_note">Best served with unsweetened tea or coffee.</p>
+  </div>
+</section>
+
+<!-- RECIPE -->
+<section class="recipe-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="recipe_eyebrow">Homemade recipe</p>
+      <h2 class="section-title" data-i18n="recipe_title">Make your own honey cake</h2>
+      <p style="color:var(--text-2);line-height:1.75;max-width:600px;" data-i18n="recipe_p">The family recipe, shared openly. The secret isn't the ingredients. It's the care taken with them.</p>
+    </div>
+    <div class="recipe-grid reveal">
+      <div class="recipe-col">
+        <h3 data-i18n="dough_title">Dough</h3>
+        <ul data-i18n-list="dough_items">
+          <li>450 g smooth wheat flour</li>
+          <li>150 g white sugar</li>
+          <li>1 egg</li>
+          <li>50 g butter</li>
+          <li>2 tablespoons honey</li>
+          <li>5 tablespoons milk</li>
+          <li>1 teaspoon baking soda</li>
+        </ul>
+      </div>
+      <div class="recipe-col">
+        <h3 data-i18n="cream_title">Cream filling</h3>
+        <ul data-i18n-list="cream_items">
+          <li>1 tin sweetened condensed milk (Salko)</li>
+          <li>1 bar (large) butter</li>
+          <li>1 cup sour cream</li>
+          <li>Icing sugar to taste</li>
+        </ul>
+        <h3 style="margin-top:28px;" data-i18n="decoration_title">Decoration</h3>
+        <ul data-i18n-list="decoration_items">
+          <li>60 g walnuts, ground</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCEDURE -->
+<section class="procedure-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="procedure_eyebrow">Method</p>
+      <h2 class="section-title" data-i18n="procedure_title">Step by step</h2>
+    </div>
+    <div class="procedure-steps">
+      <div class="procedure-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4 data-i18n="step1_title">Make the dough</h4>
+          <p data-i18n="step1_p">Melt butter in a pot, then add milk, egg, sugar, honey and baking soda. Once melted into a uniform mass, pour into a bowl of flour and form a dough.</p>
+        </div>
+      </div>
+      <div class="procedure-step reveal">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4 data-i18n="step2_title">Bake the layers</h4>
+          <p data-i18n="step2_p">Divide the dough into five equal slabs. Bake each one for 5–7 minutes in an oven preheated to 175°C. Before they cool, trim to your desired shape and save the offcuts for crumb coating.</p>
+        </div>
+      </div>
+      <div class="procedure-step reveal">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4 data-i18n="step3_title">Make cream filling no. 1</h4>
+          <p data-i18n="step3_p">Pour condensed milk (Salko) into a bowl, add pieces of butter and whisk thoroughly until smooth.</p>
+        </div>
+      </div>
+      <div class="procedure-step reveal">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4 data-i18n="step4_title">Make cream filling no. 2</h4>
+          <p data-i18n="step4_p">Combine sour cream with icing sugar and stir until smooth.</p>
+        </div>
+      </div>
+      <div class="procedure-step reveal">
+        <div class="step-num">5</div>
+        <div class="step-text">
+          <h4 data-i18n="step5_title">Assemble</h4>
+          <p data-i18n="step5_p">Spread both cream fillings evenly on each cooled layer, milk-based first. Cover the top and sides with cream, then crumb coat with ground walnuts and the trimmed layer pieces.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px;" class="reveal">
+      <a href="products.html" class="btn" data-i18n="browse_products">Browse all products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <h2 class="footer-heading">Old Bohemian<br/>Honey Cake</h2>
+      <div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/19/icon-chemie-195ccef9.png" alt=""/><p data-i18n="badge_local">Local suppliers / No chemistry</p></div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/f3/icon-stabilizatory-f312abd9.png" alt=""/><p data-i18n="badge_stabilizers">No added stabilizers</p></div>
+        <div class="badge-row"><img src="https://www.medoks.cz/templates/yootheme/cache/21/icon-barviva-21a9605a.png" alt=""/><p data-i18n="badge_dyes">Does not contain dyes</p></div>
+        <ul class="footer-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="about-cake.html" data-i18n="footer_link_about">About the honey cake</a></li>
+          <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+          <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">Staročeský medovník © <span id="year"></span> Medoks s.r.o. | <span data-i18n="footer_rights">All rights reserved</span>.</div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="shared.js"></script>
+</body>
+</html>
